@@ -266,12 +266,35 @@ class LabReportParserTest {
 
     @DisplayName("不猜数字")
     @ParameterizedTest
-    @ValueSource(strings = {"12.O0", "1O.5", "10.5l", "1,234", "5.", "7.2109/L", "5..2", "1 2.5"})
+    @ValueSource(strings = {"12.O0", "1O.5", "10.5l", "1,23", "1,2345", "0,123", "1234,567", "5.", "7.2109/L", "5..2", "1 2.5"})
     void unparsableNumbers(String text) {
         Item item = result("葡萄糖", text, "mmol/L");
         assertThat(item.value()).isNull();
         assertThat(item.textValue()).isEqualTo(text);
         assertThat(item.reviewReasons()).containsExactly(RESULT_UNPARSED);
+    }
+
+    @DisplayName("千分位")
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {"1,234|1234", "12,345.6|12345.6", "1,234,567|1234567",
+            "1\uFF0C234|1234", "1,234mmol/L|1234"})
+    void thousandsSeparators(String text, BigDecimal expected) {
+        Item item = one("血清", "葡萄糖", "", text, "mmol/L", "1,000-2,000,000", "");
+        assertThat(item.value()).isEqualTo(expected);
+        assertThat(item.rawResult()).isEqualTo(text);
+        assertThat(item.rangeLow()).isEqualTo(new BigDecimal("1000"));
+        assertThat(item.rangeHigh()).isEqualTo(new BigDecimal("2000000"));
+        assertThat(item.reviewReasons()).isEmpty();
+    }
+
+    @DisplayName("年龄和性别去掉开头的冒号")
+    @ParameterizedTest
+    @CsvSource({":8个月,:男", "\uFF1A8个月,\uFF1A 男", "8个月,男"})
+    void stripsLeadingColon(String age, String gender) {
+        RawLabReport raw = new RawLabReport("1", new RawLabReport.Header(null, null, null, gender, age, null, "血清",
+                null, null, null), List.of());
+        assertThat(PARSER.parse(raw).report().age()).isEqualTo("8个月");
+        assertThat(PARSER.parse(raw).report().gender()).isEqualTo("男");
     }
 
     @DisplayName("比较符")

@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 record ReferenceRange(BigDecimal low, BigDecimal high, boolean strict) {
     static final ReferenceRange NONE = new ReferenceRange(null, null, false);
 
-    private static final String NUM = "(-?\\d+(?:\\.\\d+)?)";
+    private static final String NUM = "(" + Texts.NUMBER + ")";
     private static final Pattern BETWEEN = Pattern.compile(NUM + "(?:-{1,2}|[~〜∼—–−]+)" + NUM);
     private static final Pattern ONE_SIDED = Pattern.compile("(<=|>=|[<>≤≥])" + NUM);
     private static final Pattern WRAPPED = Pattern.compile("^[(\\[](.*)[)\\]]$");
@@ -35,14 +35,14 @@ record ReferenceRange(BigDecimal low, BigDecimal high, boolean strict) {
         String s = wrapped.matches() ? wrapped.group(1) : text;
         Matcher between = BETWEEN.matcher(s);
         if (between.matches()) {
-            BigDecimal low = new BigDecimal(between.group(1));
-            BigDecimal high = new BigDecimal(between.group(2));
+            BigDecimal low = Texts.toNumber(between.group(1));
+            BigDecimal high = Texts.toNumber(between.group(2));
             return low.compareTo(high) > 0 ? NONE : new ReferenceRange(low, high, false);
         }
         Matcher oneSided = ONE_SIDED.matcher(s);
         if (oneSided.matches()) {
             String op = oneSided.group(1);
-            BigDecimal bound = new BigDecimal(oneSided.group(2));
+            BigDecimal bound = Texts.toNumber(oneSided.group(2));
             boolean strict = op.equals("<") || op.equals(">");
             return op.startsWith(">") || op.equals("≥")
                     ? new ReferenceRange(bound, null, strict)

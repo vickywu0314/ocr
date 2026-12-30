@@ -51,9 +51,19 @@ public class LabReportParser {
                 (int) items.stream().filter(i -> i.matchStatus() == MatchStatus.MATCHED).count(),
                 (int) items.stream().filter(LabReportData.Item::needsReview).count());
         return new LabReportData(TYPE,
-                new LabReportData.Report(h.hospital(), h.reportName(), h.patientName(), h.gender(), h.age(),
+                new LabReportData.Report(h.hospital(), h.reportName(), h.patientName(),
+                        stripLeadingColon(h.gender()), stripLeadingColon(h.age()),
                         h.department(), h.specimen(), specimen.label(), h.diagnosis(), h.time()),
                 items, summary);
+    }
+
+    /** 厂商有时把标签后的冒号带进内容,如 ":8个月";只去冒号,其余原样保留。 */
+    private static String stripLeadingColon(String text) {
+        if (text == null) {
+            return null;
+        }
+        String stripped = text.replaceFirst("^\\s*[:\\uFF1A]+\\s*", "");
+        return stripped.isBlank() ? null : stripped;
     }
 
     /** 多档参考值会占多行,把只有参考区间的行并回上一行;完全空白的行丢弃。 */

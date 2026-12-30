@@ -1,7 +1,6 @@
 package com.ocrservice.lab.parse;
 
 import com.ocrservice.lab.parse.ParsedResult.Kind;
-import java.math.BigDecimal;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -10,7 +9,7 @@ final class ResultParser {
     private static final Pattern TRAILING_ARROWS = Pattern.compile("\\s*([↑↓▲▼]+)$");
     private static final Pattern DASHES = Pattern.compile("[-‐–—−]");
     private static final Pattern NUMBER =
-            Pattern.compile("^(<=|>=|[<>≤≥])?\\s*(-?\\d+(?:\\.\\d+)?)\\s*(.*)$", Pattern.DOTALL);
+            Pattern.compile("^(<=|>=|[<>≤≥])?\\s*(" + Texts.NUMBER + ")\\s*(.*)$", Pattern.DOTALL);
     private static final Pattern NO_RESULT = Pattern.compile("-{2,}|/+|未做|未检|未测|未查");
     private static final Pattern TITER = Pattern.compile(Qualitative.TITER);
     private static final Pattern DIGIT = Pattern.compile("\\d");
@@ -64,7 +63,7 @@ final class ResultParser {
         if (comparator != null) {
             comparator = comparator.replace("<=", "≤").replace(">=", "≥");
         }
-        return new ParsedResult(Kind.NUMBER, comparator, new BigDecimal(m.group(2)), null,
+        return new ParsedResult(Kind.NUMBER, comparator, Texts.toNumber(m.group(2)), null,
                 unit.isEmpty() ? null : unit, arrows, null);
     }
 

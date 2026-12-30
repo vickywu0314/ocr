@@ -99,7 +99,8 @@ curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' http://localhost:8080/api/ocr/
 
 - 名称结尾括号里是字典不认识的中文说明(如 `C反应蛋白(超敏)`)时不忽略它,返回 `UNMATCHED`
 - 单位 `109/L`(上标丢失)不猜成 `10^9/L`,标记 `UNIT_UNKNOWN`
-- 结果 `1,234` 不当作千分位,标记 `RESULT_UNPARSED`
+- 标准千分位 `1,234` 解析为 1234;`1,23`、`0,123` 等不标准的写法可能是小数点误识,标记 `RESULT_UNPARSED`
+- 年龄、性别去掉开头的冒号(百度有时会带上),其余原样返回
 
 ## 扩展
 
