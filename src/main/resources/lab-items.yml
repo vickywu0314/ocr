@@ -1,0 +1,163 @@
+# 检验项目字典(初始版,由 6 张样例报告和旧项目同义词整理,使用前请检验科核对)
+#
+# code        标准编码(本项目自定义,上线后不要改名)
+# name        标准名称
+# specimen    标本大类:血 / 尿。全血、血清、血浆、静脉血清都归为"血"
+# unit        标准单位,"" 表示无单位
+# acceptUnits 认识但不换算的其它单位,原值原单位返回
+# conversions 可换算到标准单位的单位及倍数
+# aliases     别名(中文写法和英文缩写),不区分大小写;一律加引号,避免 # 等字符被误解析
+#
+# resultType  QUALITATIVE 表示定性项目(阳性/阴性/滴度),不写则为定量
+#
+# 匹配时忽略连字符,所以 HS-CRP 和 HSCRP 写一个即可。
+# 只做整名匹配,不做"包含"匹配:糖化血红蛋白 不等于 血红蛋白。
+# 不要写互认标记(★ * 【晋HR】 (8-HR)),程序会先去掉。
+# 同一标本下别名可以重复,但两个项目的单位不能有交集,否则启动报错。
+
+items:
+  # ---------- 血常规:白细胞 ----------
+  - { code: BLD_WBC, name: "白细胞计数", specimen: "血", unit: "10^9/L", aliases: ["WBC", "白细胞", "白细胞数"] }
+  - { code: BLD_NEUT_ABS, name: "中性粒细胞绝对值", specimen: "血", unit: "10^9/L", aliases: ["NEUT#", "中性粒细胞计数"] }
+  - { code: BLD_LYMPH_ABS, name: "淋巴细胞绝对值", specimen: "血", unit: "10^9/L", aliases: ["LYMPH#", "LYM#", "淋巴细胞计数"] }
+  - { code: BLD_MONO_ABS, name: "单核细胞绝对值", specimen: "血", unit: "10^9/L", aliases: ["MONO#", "单核细胞计数"] }
+  - { code: BLD_EOS_ABS, name: "嗜酸性粒细胞绝对值", specimen: "血", unit: "10^9/L", aliases: ["EOS#", "EO#", "嗜酸性粒细胞计数"] }
+  - { code: BLD_BASO_ABS, name: "嗜碱性粒细胞绝对值", specimen: "血", unit: "10^9/L", aliases: ["BASO#", "BAS#", "嗜碱性粒细胞计数"] }
+  - { code: BLD_NEUT_PCT, name: "中性粒细胞百分比", specimen: "血", unit: "%", aliases: ["NEUT%", "中性粒细胞百分数", "中性粒细胞百分率", "中性粒细胞比率"] }
+  - { code: BLD_LYMPH_PCT, name: "淋巴细胞百分比", specimen: "血", unit: "%", aliases: ["LYMPH%", "LYM%", "淋巴细胞百分数", "淋巴细胞百分率", "淋巴细胞比率"] }
+  - { code: BLD_MONO_PCT, name: "单核细胞百分比", specimen: "血", unit: "%", aliases: ["MONO%", "单核细胞百分数", "单核细胞百分率", "单核细胞比率"] }
+  - { code: BLD_EOS_PCT, name: "嗜酸性粒细胞百分比", specimen: "血", unit: "%", aliases: ["EOS%", "EO%", "嗜酸性粒细胞百分数", "嗜酸性粒细胞百分率", "嗜酸性粒细胞比率"] }
+  - { code: BLD_BASO_PCT, name: "嗜碱性粒细胞百分比", specimen: "血", unit: "%", aliases: ["BASO%", "BAS%", "嗜碱性粒细胞百分数", "嗜碱性粒细胞百分率", "嗜碱性粒细胞比率"] }
+  - { code: BLD_IG_ABS, name: "幼稚粒细胞计数", specimen: "血", unit: "10^9/L", aliases: ["IG#", "幼稚粒细胞绝对值"] }
+  - { code: BLD_IG_PCT, name: "幼稚粒细胞百分比", specimen: "血", unit: "%", aliases: ["IG%"] }
+  - { code: BLD_HFLC_ABS, name: "异型淋巴细胞计数", specimen: "血", unit: "10^9/L", aliases: ["HFLC#"] }
+  - { code: BLD_HFLC_PCT, name: "异型淋巴细胞百分比", specimen: "血", unit: "%", aliases: ["HFLC%"] }
+  - { code: BLD_TNC, name: "有核细胞总数", specimen: "血", unit: "10^9/L", aliases: ["TNC"] }
+
+  # ---------- 血常规:红细胞 ----------
+  - { code: BLD_RBC, name: "红细胞计数", specimen: "血", unit: "10^12/L", aliases: ["RBC", "红细胞"] }
+  - { code: BLD_HGB, name: "血红蛋白", specimen: "血", unit: "g/L", aliases: ["HGB", "HB", "血红蛋白测定"] }
+  - code: BLD_HCT
+    name: "红细胞压积"
+    specimen: "血"
+    unit: "%"
+    conversions: [{ from: "L/L", factor: 100 }]
+    aliases: ["HCT", "红细胞比容"]
+  - { code: BLD_MCV, name: "平均红细胞体积", specimen: "血", unit: "fL", aliases: ["MCV", "平均红细胞容积", "红细胞平均体积"] }
+  - { code: BLD_MCH, name: "平均红细胞血红蛋白量", specimen: "血", unit: "pg", aliases: ["MCH", "平均红细胞血红蛋白含量", "红细胞平均血红蛋白含量"] }
+  - { code: BLD_MCHC, name: "平均红细胞血红蛋白浓度", specimen: "血", unit: "g/L", aliases: ["MCHC", "红细胞平均血红蛋白浓度"] }
+  - { code: BLD_RDW_SD, name: "红细胞分布宽度标准差", specimen: "血", unit: "fL", aliases: ["RDW-SD", "RDWSD", "红细胞分布宽度SD"] }
+  - { code: BLD_RDW_CV, name: "红细胞分布宽度变异系数", specimen: "血", unit: "%", aliases: ["RDW-CV", "RDWCV", "红细胞体积分布宽度"] }
+  - { code: BLD_NRBC_ABS, name: "有核红细胞计数", specimen: "血", unit: "10^9/L", aliases: ["NRBC#"] }
+  - { code: BLD_NRBC_PCT, name: "有核红细胞百分比", specimen: "血", unit: "/100WBC", acceptUnits: ["%"], aliases: ["NRBC%"] }
+  - { code: BLD_MACROR_PCT, name: "大红细胞百分比", specimen: "血", unit: "%", aliases: ["MacroR%"] }
+  - { code: BLD_MICROR_PCT, name: "小红细胞百分比", specimen: "血", unit: "%", aliases: ["MicroR%"] }
+  # 有医院把网织红细胞百分比也叫"网织红细胞计数[RET]",靠单位区分
+  - { code: BLD_RET_PCT, name: "网织红细胞百分比", specimen: "血", unit: "%", aliases: ["RET", "RET%", "网织红细胞计数"] }
+  - { code: BLD_RET_ABS, name: "网织红细胞绝对值", specimen: "血", unit: "10^9/L", acceptUnits: ["10^12/L"], aliases: ["RET", "RET#", "网织红细胞计数"] }
+
+  # ---------- 血常规:血小板 ----------
+  - { code: BLD_PLT, name: "血小板计数", specimen: "血", unit: "10^9/L", aliases: ["PLT", "血小板"] }
+  - { code: BLD_PDW, name: "血小板分布宽度", specimen: "血", unit: "fL", acceptUnits: ["%"], aliases: ["PDW", "血小板体积分布宽度"] }
+  - { code: BLD_MPV, name: "平均血小板体积", specimen: "血", unit: "fL", aliases: ["MPV", "血小板平均体积"] }
+  - { code: BLD_PLCR, name: "大型血小板比率", specimen: "血", unit: "%", aliases: ["P-LCR", "PLCR", "大血小板百分数"] }
+  # PCT 有两个含义:血小板压积(%)和降钙素原(ng/mL),靠单位区分
+  - { code: BLD_PLT_PCT, name: "血小板压积", specimen: "血", unit: "%", aliases: ["PCT", "血小板容积", "血小板比积"] }
+
+  # ---------- 肝功能 ----------
+  - { code: BLD_ALT, name: "丙氨酸氨基转移酶", specimen: "血", unit: "U/L", aliases: ["ALT", "GPT", "谷丙转氨酶"] }
+  - { code: BLD_AST, name: "天门冬氨酸氨基转移酶", specimen: "血", unit: "U/L", aliases: ["AST", "GOT", "谷草转氨酶", "天冬氨酸氨基转移酶"] }
+  # 最后一个别名是报告上印刷被截断的写法
+  - { code: BLD_AST_ALT, name: "谷草/谷丙", specimen: "血", unit: "", aliases: ["AST/ALT", "天门冬氨酸氨基转移酶/丙氨酸氨基转移酶", "天门冬氨酸氨基转移酶/丙氨酸", "谷草转氨酶/谷丙转氨酶"] }
+  - { code: BLD_ALP, name: "碱性磷酸酶", specimen: "血", unit: "U/L", aliases: ["ALP"] }
+  - { code: BLD_GGT, name: "γ-谷氨酰基转移酶", specimen: "血", unit: "U/L", aliases: ["GGT", "γ-GT", "γ-谷氨酰转移酶", "γ-谷氨酰转肽酶", "谷氨酰转移酶", "谷氨酰转肽酶", "谷氨酰转氨酶"] }
+  - { code: BLD_TP, name: "总蛋白", specimen: "血", unit: "g/L", aliases: ["TP"] }
+  - { code: BLD_ALB, name: "白蛋白", specimen: "血", unit: "g/L", aliases: ["ALB"] }
+  - { code: BLD_GLB, name: "球蛋白", specimen: "血", unit: "g/L", aliases: ["GLB"] }
+  - { code: BLD_AG_RATIO, name: "白球比", specimen: "血", unit: "", aliases: ["A/G"] }
+  - { code: BLD_TBIL, name: "总胆红素", specimen: "血", unit: "μmol/L", aliases: ["TBIL"] }
+  - { code: BLD_DBIL, name: "直接胆红素", specimen: "血", unit: "μmol/L", aliases: ["DBIL", "结合胆红素"] }
+  - { code: BLD_IBIL, name: "间接胆红素", specimen: "血", unit: "μmol/L", aliases: ["IBIL", "非结合胆红素"] }
+  - { code: BLD_TBA, name: "总胆汁酸", specimen: "血", unit: "μmol/L", aliases: ["TBA"] }
+
+  # ---------- 肾功能 / 血糖 ----------
+  - { code: BLD_UREA, name: "尿素", specimen: "血", unit: "mmol/L", aliases: ["UREA", "BUN", "尿素氮"] }
+  - { code: BLD_CREA, name: "肌酐", specimen: "血", unit: "μmol/L", aliases: ["CREA", "CRE", "CR"] }
+  - { code: BLD_BUN_CREA, name: "尿素/肌酐", specimen: "血", unit: "", aliases: ["BUN/CREA"] }
+  - { code: BLD_UA, name: "尿酸", specimen: "血", unit: "μmol/L", aliases: ["UA"] }
+  - { code: BLD_GLU, name: "葡萄糖", specimen: "血", unit: "mmol/L", aliases: ["GLU", "血糖"] }
+
+  # ---------- 血脂 ----------
+  - { code: BLD_TC, name: "总胆固醇", specimen: "血", unit: "mmol/L", aliases: ["TC", "CHOL"] }
+  - { code: BLD_TG, name: "甘油三酯", specimen: "血", unit: "mmol/L", aliases: ["TG"] }
+  - { code: BLD_HDLC, name: "高密度脂蛋白胆固醇", specimen: "血", unit: "mmol/L", aliases: ["HDL-C", "HDL", "高密度脂蛋白"] }
+  - { code: BLD_LDLC, name: "低密度脂蛋白胆固醇", specimen: "血", unit: "mmol/L", aliases: ["LDL-C", "LDL", "低密度脂蛋白"] }
+  - { code: BLD_APOA1, name: "载脂蛋白A1", specimen: "血", unit: "g/L", aliases: ["APOA1"] }
+  - { code: BLD_APOB, name: "载脂蛋白B", specimen: "血", unit: "g/L", aliases: ["APOB"] }
+  - { code: BLD_LPA, name: "脂蛋白a", specimen: "血", unit: "mg/L", acceptUnits: ["nmol/L"], aliases: ["LP(a)", "脂蛋白(a)"] }
+
+  # ---------- 电解质 ----------
+  - { code: BLD_K, name: "钾", specimen: "血", unit: "mmol/L", aliases: ["K"] }
+  - { code: BLD_NA, name: "钠", specimen: "血", unit: "mmol/L", aliases: ["Na"] }
+  - { code: BLD_CL, name: "氯", specimen: "血", unit: "mmol/L", aliases: ["Cl"] }
+  - { code: BLD_CA, name: "钙", specimen: "血", unit: "mmol/L", aliases: ["Ca"] }
+  - { code: BLD_P, name: "磷", specimen: "血", unit: "mmol/L", aliases: ["P"] }
+
+  # ---------- 风湿 / 炎症 ----------
+  - { code: BLD_RF, name: "类风湿因子", specimen: "血", unit: "IU/mL", aliases: ["RF"] }
+  - { code: BLD_CRP, name: "C反应蛋白", specimen: "血", unit: "mg/L", aliases: ["CRP"] }
+  - { code: BLD_ASO, name: "抗链球菌溶血素O", specimen: "血", unit: "IU/mL", aliases: ["ASO", "抗链\"O\"抗体", "抗链O"] }
+
+  # ---------- 以下来自旧项目同义词,样例报告中没有出现,请重点核对 ----------
+  - { code: BLD_HSCRP, name: "超敏C反应蛋白", specimen: "血", unit: "mg/L", aliases: ["HS-CRP", "高敏C反应蛋白"] }
+  - { code: BLD_ESR, name: "红细胞沉降率", specimen: "血", unit: "mm/h", aliases: ["ESR", "血沉"] }
+  - { code: BLD_ACCP, name: "抗环瓜氨酸肽抗体", specimen: "血", unit: "U/mL", acceptUnits: ["RU/mL", "IU/mL"], aliases: ["抗环瓜氨酸肽", "抗CCP抗体", "抗CCP", "CCP", "ACPA"] }
+  - code: BLD_IGG
+    name: "免疫球蛋白G"
+    specimen: "血"
+    unit: "g/L"
+    conversions: [{ from: "mg/dL", factor: 0.01 }]
+    aliases: ["IgG"]
+  - code: BLD_IGA
+    name: "免疫球蛋白A"
+    specimen: "血"
+    unit: "g/L"
+    conversions: [{ from: "mg/dL", factor: 0.01 }]
+    aliases: ["IgA"]
+  - code: BLD_IGM
+    name: "免疫球蛋白M"
+    specimen: "血"
+    unit: "g/L"
+    conversions: [{ from: "mg/dL", factor: 0.01 }]
+    aliases: ["IgM"]
+  - { code: BLD_ANA, name: "抗核抗体", specimen: "血", unit: "", resultType: QUALITATIVE, aliases: ["ANA"] }
+  - { code: BLD_SSA, name: "抗SSA抗体", specimen: "血", unit: "", resultType: QUALITATIVE, aliases: ["抗SSA", "SSA", "抗SS-A抗体"] }
+  - { code: BLD_SSB, name: "抗SSB抗体", specimen: "血", unit: "", resultType: QUALITATIVE, aliases: ["抗SSB", "SSB", "抗SS-B抗体"] }
+  - { code: BLD_RO52, name: "抗Ro-52抗体", specimen: "血", unit: "", resultType: QUALITATIVE, aliases: ["Ro-52", "抗Ro-52"] }
+  - { code: BLD_HCY, name: "同型半胱氨酸", specimen: "血", unit: "μmol/L", aliases: ["HCY"] }
+  # D-二聚体有 FEU 和 DDU 两种计量方式,不能直接换算
+  - { code: BLD_DDIMER, name: "D-二聚体", specimen: "血", unit: "mg/L", acceptUnits: ["mg/L FEU", "μg/mL", "μg/mL FEU", "ng/mL", "ng/mL FEU", "ng/mL DDU"], aliases: ["D-DIMER", "DD"] }
+  - { code: BLD_BNP, name: "B型钠尿肽", specimen: "血", unit: "pg/mL", acceptUnits: ["ng/L"], aliases: ["BNP", "脑钠肽"] }
+  - { code: BLD_NTPROBNP, name: "N末端B型钠尿肽前体", specimen: "血", unit: "pg/mL", acceptUnits: ["ng/L"], aliases: ["NT-proBNP", "N末端B型钠尿肽", "N端B型钠尿肽前体", "N端脑钠肽前体"] }
+  # 肌钙蛋白 T 和 I 是两个项目;只写"肌钙蛋白"时不匹配,由人选择
+  - { code: BLD_CTNT, name: "肌钙蛋白T", specimen: "血", unit: "ng/mL", acceptUnits: ["ng/L", "pg/mL", "μg/L"], aliases: ["cTnT", "TNT"] }
+  - { code: BLD_CTNI, name: "肌钙蛋白I", specimen: "血", unit: "ng/mL", acceptUnits: ["ng/L", "pg/mL", "μg/L"], aliases: ["cTnI", "TNI"] }
+  - { code: BLD_CK, name: "肌酸激酶", specimen: "血", unit: "U/L", aliases: ["CK"] }
+  # CK-MB 分活性法(U/L)和质量法(ng/mL),两者不能换算,靠单位区分
+  - { code: BLD_CKMB_ACT, name: "肌酸激酶同工酶(活性)", specimen: "血", unit: "U/L", aliases: ["CK-MB", "肌酸激酶同工酶"] }
+  - { code: BLD_CKMB_MASS, name: "肌酸激酶同工酶(质量)", specimen: "血", unit: "ng/mL", acceptUnits: ["μg/L"], aliases: ["CK-MB", "肌酸激酶同工酶"] }
+  - { code: BLD_LDH, name: "乳酸脱氢酶", specimen: "血", unit: "U/L", aliases: ["LDH"] }
+  - { code: BLD_HBDH, name: "α-羟丁酸脱氢酶", specimen: "血", unit: "U/L", aliases: ["HBDH", "α-HBDH", "羟丁酸脱氢酶"] }
+  # 单独列出,防止与血红蛋白、免疫球蛋白G混淆
+  - { code: BLD_HBA1C, name: "糖化血红蛋白", specimen: "血", unit: "%", acceptUnits: ["mmol/mol"], aliases: ["HbA1c"] }
+  - code: BLD_IGG4
+    name: "免疫球蛋白G4"
+    specimen: "血"
+    unit: "g/L"
+    conversions: [{ from: "mg/dL", factor: 0.01 }]
+    aliases: ["IgG4"]
+
+  # ---------- 以下 3 项样例中没有,用于验证重名区分 ----------
+  - { code: BLD_PROCALCITONIN, name: "降钙素原", specimen: "血", unit: "ng/mL", acceptUnits: ["μg/L"], aliases: ["PCT"] }
+  - { code: URN_WBC, name: "尿白细胞", specimen: "尿", unit: "/μL", aliases: ["WBC", "白细胞"] }
+  - { code: URN_RBC, name: "尿红细胞", specimen: "尿", unit: "/μL", aliases: ["RBC", "红细胞"] }

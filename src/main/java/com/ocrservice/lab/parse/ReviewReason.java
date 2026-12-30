@@ -1,0 +1,18 @@
+package com.ocrservice.lab.parse;
+
+public enum ReviewReason {
+    UNMATCHED,
+    AMBIGUOUS,
+    CODE_CONFUSABLE,
+    NAME_UNKNOWN,
+    LOW_CONFIDENCE,
+    RESULT_EMPTY,
+    RESULT_UNPARSED,
+    UNIT_MISSING,
+    UNIT_UNKNOWN,
+    UNIT_DIFFERENT,
+    UNIT_CONFLICT,
+    SPECIMEN_UNKNOWN,
+    FLAG_MISMATCH,
+    DUPLICATE_ITEM
+}

@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  tomcat:
+    # 超限上传时把剩余请求体读完,调用方才能收到 413 而不是连接被重置
+    max-swallow-size: 30MB
+    # 默认 512B,中文长文件名会超
+    max-part-header-size: 4KB
+
+spring:
+  application:
+    name: ocr-service
+  jackson:
+    generator:
+      write-bigdecimal-as-plain: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+ocr:
+  provider: baidu                          # baidu | mock
+  dict-path: file:./config/lab-items.yml   # 文件不存在时用 classpath 内置的
+  min-confidence: 0.90                     # 初始值,需用真实样本调整
+  max-upload-size: 10MB
+  max-pixels: 50000000                     # 解码前的像素总数上限,防止内存被撑爆
+  baidu:
+    base-url: https://aip.baidubce.com     # 测试时指向本地模拟服务
+    api-key: ${BAIDU_OCR_API_KEY:}
+    secret-key: ${BAIDU_OCR_SECRET_KEY:}
+    connect-timeout: 5s
+    read-timeout: 30s
+    max-concurrent: 2                      # 按百度账号实际 QPS 调整
+    retry-backoff: 500ms                   # 首次重试的等待时间,之后翻倍
+  clients:                                 # 允许调用的业务系统
+    - app-id: demo
+      api-key: ${OCR_CLIENT_DEMO_KEY:}

@@ -1,0 +1,274 @@
+{
+ "log_id": 1000000000000000001,
+ "words_result": {
+  "CommonData": [
+   {
+    "word_name": "医院",
+    "word": "示例医院",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "报告单名称",
+    "word": "血常规",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "姓名",
+    "word": "张三",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "性别",
+    "word": "男",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "年龄",
+    "word": "30岁",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "科室",
+    "word": "内科",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "标本种类",
+    "word": "全血",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   },
+   {
+    "word_name": "时间",
+    "word": "2026-01-01 08:00:00",
+    "probability": {
+     "average": 0.99,
+     "min": 0.98
+    }
+   }
+  ],
+  "Item": [
+   [
+    {
+     "word_name": "项目名称",
+     "word": "★白细胞计数",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "项目代号",
+     "word": "WBC",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果",
+     "word": "6.10",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "单位",
+     "word": "10^9/L",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "参考区间",
+     "word": "3.5-9.5",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果提示",
+     "word": "",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    }
+   ],
+   [
+    {
+     "word_name": "项目名称",
+     "word": "*红细胞压积(HCT)",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "项目代号",
+     "word": "",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果",
+     "word": "0.397",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "单位",
+     "word": "L/L",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "参考区间",
+     "word": "0.35-0.45",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果提示",
+     "word": "",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    }
+   ],
+   [
+    {
+     "word_name": "项目名称",
+     "word": "血小板计数",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "项目代号",
+     "word": "PLT",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果",
+     "word": "98",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "单位",
+     "word": "10^9/L",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "参考区间",
+     "word": "125-350",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果提示",
+     "word": "↓",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    }
+   ],
+   [
+    {
+     "word_name": "项目名称",
+     "word": "示例未知项目",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "项目代号",
+     "word": "XYZ",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果",
+     "word": "1.0",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "单位",
+     "word": "mg/L",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "参考区间",
+     "word": "0-5",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    },
+    {
+     "word_name": "结果提示",
+     "word": "",
+     "probability": {
+      "average": 0.99,
+      "min": 0.98
+     }
+    }
+   ]
+  ]
+ },
+ "words_result_num": 2
+}
