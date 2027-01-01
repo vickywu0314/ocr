@@ -27,8 +27,8 @@ ocr:
   max-pixels: 50000000                     # 解码前的像素总数上限,防止内存被撑爆
   baidu:
     base-url: https://aip.baidubce.com     # 测试时指向本地模拟服务
-    api-key: ${BAIDU_OCR_API_KEY:}
-    secret-key: ${BAIDU_OCR_SECRET_KEY:}
+    api-key: ${BAIDU_OCR_API_KEY:fUPhiZ5ffsgUOfWjLnm7TsnI}
+    secret-key: ${BAIDU_OCR_SECRET_KEY:kDcTKyzg8SSH4sj3p0cu0o50lCdG8MX4}
     connect-timeout: 5s
     read-timeout: 30s
     max-concurrent: 2                      # 按百度账号实际 QPS 调整

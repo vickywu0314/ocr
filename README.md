@@ -25,7 +25,7 @@
 # 不需要百度密钥,固定返回一份虚构的报告
 OCR_CLIENT_DEMO_KEY=demo-key java -jar target/ocr-service.jar --ocr.provider=mock
 
-# 使用百度:先 cp .env.example .env 并填写,.env 不会被提交
+# 使用百度:先 cp .env.example .env 并填写 OCR_CLIENT_DEMO_KEY,.env 不会被提交
 set -a; . ./.env; set +a
 java -jar target/ocr-service.jar
 ```
@@ -55,12 +55,12 @@ curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' http://localhost:8080/api/ocr/
 
 ## 配置
 
-密钥只从环境变量读取:
+百度密钥在 `application.yml` 中有默认值,可用环境变量覆盖;客户端 key 只从环境变量读取,**部署时必须设置**:
 
 | 环境变量 | 说明 |
 |---|---|
-| `BAIDU_OCR_API_KEY` / `BAIDU_OCR_SECRET_KEY` | 百度密钥;`provider=baidu` 时缺少则启动失败 |
-| `OCR_CLIENT_DEMO_KEY` | 客户端 `demo` 的 key;为空则该客户端不可用 |
+| `BAIDU_OCR_API_KEY` / `BAIDU_OCR_SECRET_KEY` | 可选,覆盖默认的百度密钥;设为空值会导致启动失败 |
+| `OCR_CLIENT_DEMO_KEY` | 客户端 `demo` 的 key;必填,为空则该客户端不可用,调用返回 401 |
 
 其它配置见 `src/main/resources/application.yml`,可用启动参数或环境变量覆盖:
 
