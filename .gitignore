@@ -1,6 +1,6 @@
-target/
-logs/
-config/
+/target/
+/logs/
+/config/
 .env
 .env.*
 !.env.example
