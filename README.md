@@ -40,6 +40,8 @@ docker run --rm -p 8080:8080 --env-file .env ocr-service
 # 使用外部字典:加上 -v /path/to/config:/app/config:ro,目录中放 lab-items.yml
 ```
 
+部署到服务器:见 [deploy/部署文档.md](deploy/部署文档.md)。离线安装包用 `deploy/package.sh 输出目录` 生成。
+
 ## 调用示例
 
 ```bash
