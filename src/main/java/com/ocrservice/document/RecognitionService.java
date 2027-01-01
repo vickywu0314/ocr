@@ -3,6 +3,7 @@ package com.ocrservice.document;
 import com.ocrservice.api.ErrorCode;
 import com.ocrservice.api.OcrException;
 import com.ocrservice.config.OcrProperties;
+import com.ocrservice.image.ImageDownloader;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Semaphore;
@@ -19,8 +20,11 @@ public class RecognitionService {
     private final Map<String, DocumentHandler> handlers;
     /** 同时覆盖图片解码和厂商调用:既不超过厂商 QPS,也避免多张大图同时解码占满内存。 */
     private final Semaphore permits;
+    private final ImageDownloader downloader;
 
-    public RecognitionService(List<DocumentHandler> handlers, OcrProperties properties) {
+    public RecognitionService(List<DocumentHandler> handlers, ImageDownloader downloader,
+                              OcrProperties properties) {
+        this.downloader = downloader;
         this.handlers = handlers.stream().collect(Collectors.toMap(DocumentHandler::type, Function.identity()));
         if (properties.baidu().maxConcurrent() < 1) {
             throw new IllegalStateException("ocr.baidu.max-concurrent 必须大于 0");
@@ -28,17 +32,19 @@ public class RecognitionService {
         this.permits = new Semaphore(properties.baidu().maxConcurrent());
     }
 
-    public Object recognize(String type, byte[] upload, String requestId, String appId) {
-        DocumentHandler handler = handlers.get(type);
+    public Object recognize(String type, String url, String requestId, String appId) {
+        DocumentHandler handler = type == null ? null : handlers.get(type);
         if (handler == null) {
-            throw new OcrException(ErrorCode.INVALID_PARAM, "不支持的 type");
+            throw new OcrException(ErrorCode.INVALID_PARAM, "缺少 type 或不支持");
         }
+        long start = System.nanoTime();
+        // 先下载再占用识别名额,对方图片服务器慢时不影响其它请求
+        byte[] image = downloader.download(url);
         if (!permits.tryAcquire()) {
             throw new OcrException(ErrorCode.OCR_BUSY);
         }
-        long start = System.nanoTime();
         try {
-            DocumentHandler.Outcome outcome = handler.handle(upload);
+            DocumentHandler.Outcome outcome = handler.handle(image);
             log.info("requestId={} appId={} type={} costMs={} rows={} providerLogId={} code=OK", requestId, appId,
                     type, (System.nanoTime() - start) / 1_000_000, outcome.rows(), outcome.providerLogId());
             return outcome.data();

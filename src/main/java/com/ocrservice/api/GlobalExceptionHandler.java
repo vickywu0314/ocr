@@ -6,11 +6,10 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
-import org.springframework.web.multipart.MultipartException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -21,14 +20,9 @@ public class GlobalExceptionHandler {
         return respond(e.code().httpStatus(), e.code(), e.getMessage(), request);
     }
 
-    @ExceptionHandler(MaxUploadSizeExceededException.class)
-    ResponseEntity<ApiResponse<Void>> handle(MaxUploadSizeExceededException e, HttpServletRequest request) {
-        return respond(413, ErrorCode.IMAGE_TOO_LARGE, "图片超过上传大小限制", request);
-    }
-
-    @ExceptionHandler(MultipartException.class)
-    ResponseEntity<ApiResponse<Void>> handle(MultipartException e, HttpServletRequest request) {
-        return respond(400, ErrorCode.INVALID_PARAM, "请使用 multipart/form-data 上传", request);
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ApiResponse<Void>> handle(HttpMessageNotReadableException e, HttpServletRequest request) {
+        return respond(400, ErrorCode.INVALID_PARAM, "请求体不是正确的 JSON", request);
     }
 
     @ExceptionHandler(Exception.class)

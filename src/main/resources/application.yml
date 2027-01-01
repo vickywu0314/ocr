@@ -1,14 +1,12 @@
 server:
   port: 8080
-  tomcat:
-    # 超限上传时把剩余请求体读完,调用方才能收到 413 而不是连接被重置
-    max-swallow-size: 30MB
-    # 默认 512B,中文长文件名会超
-    max-part-header-size: 4KB
 
 spring:
   application:
     name: ocr-service
+  servlet:
+    multipart:
+      enabled: false                       # 只接收图片 URL,不接收上传
   jackson:
     generator:
       write-bigdecimal-as-plain: true
@@ -23,8 +21,15 @@ ocr:
   provider: baidu                          # baidu | mock
   dict-path: file:./config/lab-items.yml   # 文件不存在时用 classpath 内置的
   min-confidence: 0.90                     # 初始值,需用真实样本调整
-  max-upload-size: 10MB
+  max-image-size: 10MB                     # 下载的图片大小上限
   max-pixels: 50000000                     # 解码前的像素总数上限,防止内存被撑爆
+  download:
+    connect-timeout: 5s
+    total-timeout: 20s
+    max-concurrent: 4
+    # 只允许下载公网地址。腾讯云服务器上,同地域的 COS 域名会解析到内网地址,需要在这里放行
+    trusted-hosts:
+      - .cos.ap-beijing.myqcloud.com
   baidu:
     base-url: https://aip.baidubce.com     # 测试时指向本地模拟服务
     api-key: ${BAIDU_OCR_API_KEY:fUPhiZ5ffsgUOfWjLnm7TsnI}

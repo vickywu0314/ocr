@@ -19,7 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** 生成 requestId 并校验调用方身份。在解析 multipart 之前执行,未授权的请求不会读取图片。 */
+/** 生成 requestId 并校验调用方身份。未授权的请求不会触发图片下载。 */
 @Component
 public class ApiAuthFilter extends OncePerRequestFilter {
     public static final String REQUEST_ID = "ocr.requestId";

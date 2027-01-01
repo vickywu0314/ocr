@@ -29,8 +29,8 @@ public class LabReportHandler implements DocumentHandler {
     }
 
     @Override
-    public Outcome handle(byte[] upload) {
-        byte[] image = imageProcessor.prepare(upload, provider.imageLimits());
+    public Outcome handle(byte[] source) {
+        byte[] image = imageProcessor.prepare(source, provider.imageLimits());
         RawLabReport raw = provider.recognizeLabReport(image);
         LabReportData data = parser.parse(raw);
         if (data.items().isEmpty()) {

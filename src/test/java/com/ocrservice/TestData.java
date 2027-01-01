@@ -16,6 +16,7 @@ public final class TestData {
     public static OcrProperties properties(String baseUrl) {
         return new OcrProperties(OcrProperties.ProviderType.BAIDU, "classpath:lab-items.yml", new BigDecimal("0.90"),
                 DataSize.ofMegabytes(10), 50_000_000,
+                new OcrProperties.Download(Duration.ofSeconds(1), Duration.ofMillis(800), 2, List.of("localhost")),
                 new OcrProperties.Baidu(baseUrl, "test-ak", "test-sk", Duration.ofSeconds(1), Duration.ofMillis(500),
                         2, Duration.ofMillis(5)),
                 List.of());

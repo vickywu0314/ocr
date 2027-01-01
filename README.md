@@ -1,10 +1,12 @@
 # ocr-service
 
-独立部署的图片识别服务:业务系统上传图片,服务调用百度云 OCR,返回标准化的结构数据。第一版支持检验报告单(`LAB_REPORT`)。
+独立部署的图片识别工具:传入图片 URL,返回标准化的 JSON 数据。运行时只依赖百度云 OCR,不依赖数据库或其它业务系统。第一版支持检验报告单(`LAB_REPORT`)。
 
 ```
-前端 → 业务系统后端 → 本服务 → 百度云 OCR
+调用方后端 → 本服务(下载图片)→ 百度云 OCR
 ```
+
+接口的完整说明见 [docs/API.md](docs/API.md),可以直接发给调用方。
 
 ## 调用方必读
 
@@ -44,7 +46,8 @@ docker run --rm -p 8080:8080 --env-file .env ocr-service
 curl http://localhost:8080/actuator/health
 
 curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' \
-  -F 'file=@report.jpg' -F 'type=LAB_REPORT' \
+  -H 'Content-Type: application/json' \
+  -d '{"type":"LAB_REPORT","url":"https://example.com/report.jpg"}' \
   http://localhost:8080/api/ocr/recognize
 
 # 字典:编码、名称、标本、单位
@@ -69,7 +72,10 @@ curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' http://localhost:8080/api/ocr/
 | `ocr.provider` | `baidu` | `baidu` 或 `mock` |
 | `ocr.dict-path` | `file:./config/lab-items.yml` | 文件不存在时用内置字典 |
 | `ocr.min-confidence` | `0.90` | 低于此值标记 `LOW_CONFIDENCE` |
-| `ocr.max-upload-size` | `10MB` | 上传限制 |
+| `ocr.max-image-size` | `10MB` | 下载的图片大小上限 |
+| `ocr.download.connect-timeout` / `total-timeout` | `5s` / `20s` | 下载图片的连接超时和总时长 |
+| `ocr.download.max-concurrent` | `4` | 同时下载的图片数,超出返回 `OCR_BUSY` |
+| `ocr.download.trusted-hosts` | `.cos.ap-beijing.myqcloud.com` | 允许解析到内网地址的域名,见下 |
 | `ocr.max-pixels` | `50000000` | 解码前检查的像素总数上限 |
 | `ocr.baidu.max-concurrent` | `2` | 同时处理的请求数,超出立即返回 `OCR_BUSY` |
 | `ocr.baidu.connect-timeout` / `read-timeout` | `5s` / `30s` | |
@@ -77,19 +83,9 @@ curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' http://localhost:8080/api/ocr/
 | `ocr.clients` | `demo` | 允许调用的业务系统(`app-id`、`api-key`) |
 | `ocr.log-dir` | `logs` | `unmatched-items.log` 所在目录 |
 
-## 错误码
+## 图片 URL 的访问限制
 
-| code | HTTP | 场景 |
-|---|---|---|
-| `UNAUTHORIZED` | 401 | 调用方身份错误 |
-| `INVALID_PARAM` | 400 | 缺参数、type 不支持(路径或方法不存在时为 404 / 405) |
-| `INVALID_IMAGE` | 400 | 格式不支持、文件损坏、尺寸太小 |
-| `IMAGE_TOO_LARGE` | 413 | 超过上传或像素限制,或压缩后仍超限 |
-| `NO_CONTENT_RECOGNIZED` | 422 | 没识别出检验项目 |
-| `OCR_BUSY` | 503 | 限流或并发已满,可稍后重试 |
-| `OCR_QUOTA_EXCEEDED` | 503 | 百度额度用尽 |
-| `OCR_PROVIDER_ERROR` | 502 | 百度返回其它错误或超时 |
-| `INTERNAL_ERROR` | 500 | 未预期的异常 |
+只下载公网地址的图片,重定向后的地址同样检查,防止有人借本服务访问服务器内网。在腾讯云服务器上,同地域的 COS 域名会解析到内网地址,所以放行了北京地域的 COS。调用方的图片放在其它会解析到内网的域名时,加到 `ocr.download.trusted-hosts`;只填自己信任的域名。
 
 ## 维护字典
 
@@ -109,4 +105,4 @@ curl -H 'X-App-Id: demo' -H 'X-Api-Key: demo-key' http://localhost:8080/api/ocr/
 
 ## 隐私
 
-图片只在内存中处理,不落盘。日志不记录图片、姓名、诊断、检验结果、token 和密钥。不要把真实报告放进仓库。
+图片只在内存中处理,不落盘。日志不记录图片、图片 URL、姓名、诊断、检验结果、token 和密钥。不要把真实报告放进仓库。

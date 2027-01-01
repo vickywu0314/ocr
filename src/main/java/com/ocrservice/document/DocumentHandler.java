@@ -6,7 +6,7 @@ public interface DocumentHandler {
     /** 接口参数 type 的取值。 */
     String type();
 
-    Outcome handle(byte[] upload);
+    Outcome handle(byte[] image);
 
     /**
      * @param data          返回给调用方的数据
